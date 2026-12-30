@@ -3,7 +3,7 @@ import { ReleaseError } from "./errors.js";
 import { ansi, c, errorText, formatCommand, logDetail, logInfo, logSuccess, releasePrefix } from "./log.js";
 
 export function exec(cmd, args = "", options = {}) {
-    const { cwd, encoding = "utf8", stdio = "pipe", shell = false } = options;
+    const { cwd, encoding = "utf8", stdio = "pipe", shell = false, env, windowsVerbatimArguments } = options;
     const execCmd = process.platform === "win32" && cmd === "npm" ? "npm.cmd" : cmd;
 
     const argList =
@@ -11,7 +11,31 @@ export function exec(cmd, args = "", options = {}) {
             ? (args.match(/"[^"]*"|'[^']*'|\S+/g) || []).map((x) => x.replace(/^['"]|['"]$/g, ""))
             : args;
 
-    return spawnSync(execCmd, argList, { cwd, encoding, stdio, shell });
+    return spawnSync(execCmd, argList, { cwd, encoding, stdio, shell, env, windowsVerbatimArguments });
+}
+
+export function openEditor(filePath, cwd) {
+    if (process.platform === "win32") {
+        // Expand the path from the environment so cmd does not parse its contents as a command.
+        return runChecked(
+            "cmd.exe",
+            ["/d", "/v:off", "/s", "/c", '"code -r --wait "%TRACKPOST_RELEASE_DRAFT%""'],
+            {
+                cwd,
+                stdio: "ignore",
+                env: { ...process.env, TRACKPOST_RELEASE_DRAFT: filePath },
+                windowsVerbatimArguments: true,
+            },
+            "Failed to open VS Code editor.",
+        );
+    }
+
+    return runChecked(
+        "code",
+        ["-r", "--wait", filePath],
+        { cwd, stdio: "ignore" },
+        "Failed to open VS Code editor.",
+    );
 }
 
 export function runChecked(cmd, args = "", options = {}, errorMessage = "Command failed.") {

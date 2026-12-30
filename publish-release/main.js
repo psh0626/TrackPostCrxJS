@@ -11,7 +11,7 @@ import { captureCheckpoint, commitTagAndRelease, rollback } from "./lib/git.js";
 import { checkGhAuthAndPermissions, checkReposClean, ghExec } from "./lib/github.js";
 import { ansi, c, errorText, logDetail, logInfo, logSuccess, logWarning, releasePrefix } from "./lib/log.js";
 import { hasUntouchedTemplatePlaceholders, stripHtmlComments } from "./lib/notes.js";
-import { checkCommand, runChecked } from "./lib/process.js";
+import { checkCommand, openEditor, runChecked } from "./lib/process.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const workspaceDir = join(__dirname, "..");
@@ -157,12 +157,7 @@ async function main() {
 
         // --- Open draft in VS Code ---
         logInfo("Opening release notes in VS Code. Save and close to continue...");
-        runChecked(
-            "code",
-            ["-r", "--wait", draftPath],
-            { cwd: workspaceDir, stdio: "ignore", encoding: "utf8" },
-            "Failed to open VS Code editor.",
-        );
+        openEditor(draftPath, workspaceDir);
         logSuccess("Release note editor closed.\n");
 
         // --- Validate notes ---
