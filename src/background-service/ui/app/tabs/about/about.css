@@ -68,7 +68,7 @@
     #app-version {
         color: #555555;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        animation: slideUp 1s ease-out 0.5s;
+        animation: slideUp 1s ease-out 200ms;
         animation-fill-mode: both;
     }
 
@@ -86,7 +86,7 @@
         background: rgba(255, 255, 255, 0.6);
         /* background: rgba(0, 0, 0, 0.3); */
         border-radius: 12px;
-        animation: slideUp 1.5s ease-out 1.5s;
+        animation: slideUp 1.5s ease-out 200ms;
         animation-fill-mode: both;
     }
 
@@ -101,30 +101,37 @@
         animation-delay: calc(var(--idx) * 0.4s);
         animation-fill-mode: both;
     }
-    #update-info-container h2 {
-        &::after {
-            content: "";
-            display: block;
-            width: 100%;
-            margin-top: 6px;
-            height: 0.5px;
-            background: #989898;
+    #update-info-container {
+        h2 {
+            &::after {
+                content: "";
+                display: block;
+                width: 100%;
+                margin-top: 6px;
+                height: 0.5px;
+                background: #989898;
+            }
         }
-    }
-    #update-info-container li {
-        list-style-type: square;
-        font-size: 1.3em;
-        margin-bottom: 0.5em;
-        line-height: 1.3em;
-    }
-    #update-info-container code {
-        font-family: inherit;
-        font-size: 85%;
-        background: #333333;
-        color: #ffffff;
-        padding: 0.15em 0.4em;
-        border-radius: 4px;
-        margin: 0 0.2em;
+        li {
+            list-style-type: square;
+            font-size: 1.3em;
+            margin-bottom: 0.5em;
+            line-height: 1.3em;
+        }
+        li li {
+            font-size: 0.85em;
+            margin-bottom: 0;
+            margin-left: -1em;
+        }
+        code {
+            font-family: inherit;
+            font-size: 85%;
+            background: #333333;
+            color: #ffffff;
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            margin: 0 0.2em;
+        }
     }
 
     a {

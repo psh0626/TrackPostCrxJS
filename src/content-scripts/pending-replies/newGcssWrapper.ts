@@ -119,7 +119,7 @@ export class GCSSWorkflow extends GCSSMessageBase implements IGCSSWorkflow {
     qumCount!: number;
     qumrCount!: number;
     reactivationCount!: number;
-    messageLink: string = `${GCSS_WEB_BASE_URL}/#/items/${this.itemId}/workflow/${this.id}`;
+    messageLink: string = `${GCSS_WEB_BASE_URL}/items/${this.itemId}/workflow/${this.id}`;
     isNotification = false;
     constructor(data: IGCSSWorkflow) {
         super(data);

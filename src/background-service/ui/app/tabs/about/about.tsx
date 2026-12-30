@@ -130,7 +130,7 @@ export default function About() {
     const [firstItemExpanded, setFirstItemExpanded] = useState(false);
 
     useEffect(() => {
-        wait(2000).then(() => {
+        wait(0).then(() => {
             getUpdateInfo().then((info) => {
                 if (info) {
                     setUpdateInfo(info);
@@ -147,7 +147,7 @@ export default function About() {
 
     useEffect(() => {
         if (!updateInfo || updateInfo.length === 0) return;
-        wait(400 * (updateInfo.length + 2)).then(() => setFirstItemExpanded(true));
+        wait(0 * (updateInfo.length + 2)).then(() => setFirstItemExpanded(true));
     }, [updateInfo]);
 
     const renderUpdateInfo = () => {
