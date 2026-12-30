@@ -1,3 +1,4 @@
+import { GcssWorkflowService } from "@/content-scripts/pending-replies/newGcssReplies";
 import { parseStringPromise } from "xml2js";
 
 export class PostElement {
@@ -70,13 +71,16 @@ export class PostAPI {
 
     private static async fetchPostXML(trackingNumber: string): Promise<string> {
         const postURL = "https://ems.epost.go.kr/trace.RegisterEmsClaimAjax.postal";
+        const senderPhone = await GcssWorkflowService.fetchPrefillData(trackingNumber)
+            .then((d) => d?.senderTelephone)
+            .catch((r) => console.log("gcss prefill data fetch error", r));
         try {
             const response = await fetch(postURL, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
                 },
-                body: `POST_CODE=${trackingNumber}`,
+                body: `POST_CODE=${trackingNumber}&SEARCH_CODE=1&SEARCH_TEL=${senderPhone}`,
                 signal: AbortSignal.timeout(3000),
             });
             // const response: any = await new Promise((res) =>
