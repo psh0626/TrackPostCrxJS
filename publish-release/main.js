@@ -7,7 +7,7 @@ import { createCrxAndUpdateManifest } from "./lib/crx-file.js";
 import { buildReleaseDraft } from "./lib/draft-builder.js";
 import { ReleaseError, die } from "./lib/errors.js";
 import { prompt, readJsonFile } from "./lib/files.js";
-import { captureCheckpoint, commitTagAndRelease, rollback } from "./lib/git.js";
+import { captureCheckpoint, commitTagAndRelease, prepareGitForRelease, rollback } from "./lib/git.js";
 import { checkGhAuthAndPermissions, checkReposClean, ghExec } from "./lib/github.js";
 import { ansi, c, errorText, logDetail, logInfo, logSuccess, logWarning, releasePrefix } from "./lib/log.js";
 import { hasUntouchedTemplatePlaceholders, stripHtmlComments } from "./lib/notes.js";
@@ -59,6 +59,9 @@ async function main() {
     }
 
     logInfo("Starting publish-release flow.\n");
+
+    if (!checkCommand("git")) die("Git 'git' is required.");
+    await prepareGitForRelease(workspaceDir, publishDir, (message, prefill) => prompt(rl, message, prefill));
 
     if (!checkCommand("gh")) die("GitHub CLI 'gh' is required.");
 

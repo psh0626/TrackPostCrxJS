@@ -68,6 +68,7 @@ I also gained more control over each user's browser settings. For example, my [b
 
 I also automated the update pipeline (uploading releases to GitHub), which you can find in the [publish-release](/publish-release/) folder. This made shipping new updates far more convenient and, as a side benefit, ensured that update notes were written with every release rather than being skipped.
 
+Before publishing, the script checks recursive submodules, the global Git identity, and the root and publish `main` branches. It prompts before initializing submodules or switching branches; conflicting files or divergent histories require manual resolution.
 
 ## Folder structure
 
